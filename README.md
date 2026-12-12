@@ -1,66 +1,88 @@
-<div align="center">
-
 # SmartCampus
 
-### Campus Management & AI-Assisted Career Preparation
+**Campus operations and career preparation in one platform.**
 
-A full-stack platform connecting students, faculty, and administrators through unified academic workflows and intelligent placement-preparation tools.
+SmartCampus is a full-stack web application for higher-education institutions. It provides public campus information and separate student, faculty, and administrator portals, with academic management and placement-preparation tools.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?logo=googlegemini&logoColor=white)
+> **Project status:** This README describes capabilities found in the source code and configuration. It does not imply that every feature, external integration, or production setup has been tested. See [Testing and Troubleshooting](#13-testing-and-troubleshooting) for the available checks and known caveats.
 
-[Features](#key-features) · [Preview](#application-preview) · [Architecture](#architecture) · [Quick Start](#getting-started) · [API Reference](#api-reference)
+## 2. Project Overview
 
-</div>
+### Problem and purpose
 
----
+Campus information and workflows such as attendance, assignments, fees, examination records, and placement preparation are often handled by disconnected tools. SmartCampus brings many of these workflows together behind role-specific portals and adds AI-assisted career-preparation services.
 
-![SmartCampus public home page](docs/screenshots/home.png)
+### Intended users
 
-> **Project status:** Features described here are based on the supplied project documentation. End-to-end functionality, external AI integrations, and production readiness have not been independently verified. See [Known Limitations](#known-limitations).
+- **Students** use academic information, coursework, requests, placement listings, resume analysis, and practice tools.
+- **Faculty** manage teaching-related tasks such as attendance, assignments, notes, and marks.
+- **Administrators** manage campus records, notices, requests, and analytics.
+- **Visitors** can browse public pages about the platform and campus.
 
-## Overview
+## 3. Key Features
 
-SmartCampus consolidates academic administration, attendance, coursework, examinations, fees, and placement preparation into a single web application. Role-specific portals provide dedicated workflows for students, faculty, and administrators, while public pages provide campus and platform information to visitors.
+The following features are present in the application source. Their complete end-to-end behavior depends on a working backend, database, and (for AI features) external service configuration.
 
-## Contents
+### Public website
 
-[Key Features](#key-features) · [Application Preview](#application-preview) · [Technology Stack](#technology-stack) · [Architecture](#architecture) · [Repository Structure](#repository-structure) · [Prerequisites](#prerequisites) · [Getting Started](#getting-started) · [Environment Variables](#environment-variables) · [Usage](#usage) · [API Reference](#api-reference) · [Testing and Troubleshooting](#testing-and-troubleshooting) · [Deployment](#deployment) · [Security and Privacy](#security-and-privacy) · [Known Limitations](#known-limitations) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license) · [Publication Checklist](#publication-checklist)
+- Home, About, Features, Placement, Contact, Blog, Help Center, and legal-information pages.
+- Placement and campus information pages link users to the appropriate portal or contact options.
 
-## Key Features
+### Student portal
 
-| Module | Capabilities |
-| --- | --- |
-| Student portal | Dashboard, profile, attendance, subjects, timetable, assignments, results, exams, fees, leave, complaints, notices and notes |
-| Faculty portal | Dashboard, profile, attendance management, assignments, submission review, marks, notes and examinations |
-| Administration | Analytics, student and faculty records, departments, subjects, timetables, exams, fees, complaints, leaves and notices |
-| Placement hub | Placement listings, synchronization, resume analysis and practice tools |
-| AI career preparation | Resume-to-job matching, skill recommendations, learning roadmaps, practice questions and mock interview evaluation/history |
-| Interview experience | Browser camera and microphone support, Gemini-based text-to-speech service |
-| Public website | Home, About, Features, Placement, Contact, Blog, Help Center and legal pages |
+- Dashboard and profile views.
+- Attendance, subjects, timetable, assignments, results, and examinations.
+- Leave and complaint requests, fees, notices, notes, and placement listings.
+- Resume analysis and placement-practice pages.
+- Mock interview workflow with interview evaluation/history endpoints and browser camera/microphone support in the interface.
 
-## Application Preview
+### Faculty portal
 
-Screenshots are stored in [`docs/screenshots/`](docs/screenshots/). Dashboard images use seeded/demo data; the resume preview is redacted.
+- Faculty dashboard and profile.
+- Attendance management.
+- Assignment creation and submission review.
+- Marks, notes, and examination workflows.
 
-| Student dashboard | Faculty dashboard |
-| --- | --- |
-| ![Student dashboard](docs/screenshots/student-dashboard.png) | ![Faculty dashboard](docs/screenshots/faculty-dashboard.png) |
-| **Administrator dashboard** | **Administrator analytics** |
-| ![Administrator dashboard](docs/screenshots/admin-dashboard.png) | ![Administrator analytics](docs/screenshots/admin-analytics.png) |
-| **Placement hub** | **Resume analyzer** |
-| ![Placement hub](docs/screenshots/placement-hub.png) | ![Redacted resume analyzer](docs/screenshots/resume-analyzer-redacted.png) |
-| **Placement practice** | **Login** |
-| ![Placement practice](docs/screenshots/placement-practice.png) | ![Login](docs/screenshots/login.png) |
+### Administrator portal
 
-Screenshots illustrate the interface, not live service availability. Do not publish unredacted resume screenshots.
+- Dashboard analytics.
+- Student and faculty records.
+- Departments, subjects, timetables, examinations, and fees.
+- Complaints, leaves, and notices.
 
-## Technology Stack
+### AI and placement services
+
+- A Python service exposes resume-analysis and placement-practice question-generation endpoints. Resume analysis includes a rule-based fallback path.
+- A separate Python service exposes Gemini-based text-to-speech.
+- Node services connect resume and placement-practice flows to the Python service; placement listings also have a synchronization service.
+
+### Partially implemented or requiring verification
+
+- **Registration, password reset, and OAuth:** The `/register` route redirects to login. Google and Microsoft sign-in and password-reset flows are not configured.
+- **Contact forms:** The current handlers display local success state and clear form values; no backend contact-submission endpoint is wired from these handlers.
+- **AI availability:** Resume analysis has fallback behavior, but placement-practice generation requires a configured Gemini client in some failure cases. TTS requires a Gemini API key. Model/API availability has not been verified by this README update.
+- **Realtime messaging:** Socket.IO packages and a message model exist, but a complete user-facing messaging workflow is not established by the current application navigation.
+- **Frontend charting and Socket.IO client:** Dependencies are present; their use across the full interface has not been verified.
+
+## 4. Screenshots and Application Preview
+
+The screenshots below are actual SmartCampus UI captures in [`docs/screenshots/`](docs/screenshots/). Dashboard captures use the application's seeded/demo data. The resume-analysis capture is a cropped, redacted copy: the uploaded filename and personal analysis details are not included.
+
+| Preview | Caption |
+|---|---|
+| ![SmartCampus public home page](docs/screenshots/home.png) | Public home page |
+| ![SmartCampus login screen](docs/screenshots/login.png) | Role selection and login screen |
+| ![Student dashboard](docs/screenshots/student-dashboard.png) | Student portal dashboard (demo data) |
+| ![Placement hub](docs/screenshots/placement-hub.png) | Placement listings and resources |
+| ![Resume analyzer with personal data redacted](docs/screenshots/resume-analyzer-redacted.png) | Resume analysis interface (personal upload details redacted) |
+| ![Placement practice](docs/screenshots/placement-practice.png) | Placement practice interface |
+| ![Faculty dashboard](docs/screenshots/faculty-dashboard.png) | Faculty portal dashboard (demo data) |
+| ![Administrator dashboard](docs/screenshots/admin-dashboard.png) | Administrator portal dashboard (demo data) |
+| ![Administrator analytics](docs/screenshots/admin-analytics.png) | Administrator analytics interface |
+
+The unredacted local resume screenshot is excluded by `.gitignore` and is not intended for publication. Screenshots are illustrative and do not guarantee current live data or service availability.
+
+## 5. Technology Stack
 
 | Area | Technologies found in the project |
 |---|---|
@@ -76,7 +98,7 @@ Screenshots illustrate the interface, not live service availability. Do not publ
 
 The repository does not include deployment manifests for a specific hosting provider.
 
-## Architecture
+## 6. Project Architecture
 
 The React single-page application calls the Express API over HTTP. The Express application authenticates JWTs, applies role checks in route middleware, and reads or writes MongoDB through Mongoose. Some AI operations are delegated by the backend to the Python service on port `8001`. The mock-interview interface calls the separate text-to-speech service on port `8002`.
 
@@ -117,7 +139,7 @@ The protected Express endpoint `POST /api/resume-analyzer/analyze` accepts one P
 
 ### Google Gemini integration
 
-The Python resume/practice service uses `GEMINI_API_KEY` and optional `GEMINI_MODEL`; it tries the configured model and fallback model names. Placement-practice question generation returns a service-unavailable error if Gemini is not configured. The separate TTS service reads `GEMINI_TTS_API_KEY` or falls back to `GEMINI_API_KEY`. When Gemini-backed analysis is enabled, resume text and job information are sent to Google's service; avoid uploading private resumes unless users have been informed and the applicable data-handling requirements are met. Gemini-backed behavior was not verified against a live API in the supplied documentation.
+The Python resume/practice service uses `GEMINI_API_KEY` and optional `GEMINI_MODEL`; it tries the configured model and fallback model names. Placement-practice question generation returns a service-unavailable error if Gemini is not configured. The separate TTS service reads `GEMINI_TTS_API_KEY` or falls back to `GEMINI_API_KEY`. When Gemini-backed analysis is enabled, resume text and job information are sent to Google's service; avoid uploading private resumes unless users have been informed and the applicable data-handling requirements are met. Gemini-backed behavior was not verified against a live API as part of this preparation.
 
 ### Authentication and authorization
 
@@ -138,7 +160,7 @@ The Python resume/practice service uses `GEMINI_API_KEY` and optional `GEMINI_MO
 - [`backend/src/routes/`](backend/src/routes/) and [`backend/src/controllers/`](backend/src/controllers/) define API behavior.
 - [`backend/ai-service/`](backend/ai-service/) contains the Python AI and TTS services.
 
-## Repository Structure
+## 7. Project Directory Structure
 
 ```text
 SmartCampus/
@@ -202,7 +224,11 @@ SmartCampus/
     └── validate-*.sh / validate-*.ps1
 ```
 
-## Prerequisites
+Other root-level files include `PROJECT_RULES.md`, `GSD-STYLE.md`, adapter instructions, and workflow configuration. They support project and agent workflows rather than the running application. Assistant/workflow metadata directories are excluded by `.gitignore`.
+
+The local root also contains ignored assistant/workflow metadata, `model_capabilities.yaml`, and an orphaned `package-lock.json` with no matching root `package.json`; these are excluded from the intended GitHub upload by `.gitignore`.
+
+## 8. Prerequisites
 
 - Node.js `^20.19.0` or `>=22.12.0` and npm, as required by the installed Vite 8 release.
 - Python 3.10 or newer for the AI services.
@@ -210,9 +236,9 @@ SmartCampus/
 - A Google Gemini API key for the AI capabilities that call Gemini. TTS requires a key to start.
 - Git to clone and contribute to the project.
 
-## Getting Started
+## 9. Installation and Setup
 
-### Get the source
+### 9.1 Get the source
 
 Use the clone URL provided by the repository owner:
 
@@ -223,7 +249,7 @@ cd SmartCampus
 
 Replace `<repository-url>` with the actual repository URL; no published clone URL is configured in this project documentation.
 
-### Configure and start the backend
+### 9.2 Configure and start the backend
 
 In a terminal:
 
@@ -243,7 +269,7 @@ npm run dev
 
 The default API port is `5000`. The backend package also provides `npm start` for running `node src/server.js`.
 
-### Configure and start the frontend
+### 9.3 Configure and start the frontend
 
 In another terminal:
 
@@ -255,7 +281,7 @@ npm run dev
 
 Vite prints the local frontend URL when it starts (normally `http://localhost:5173`). The current Axios client uses `http://localhost:5000/api` directly. Although `frontend/.env.example` documents `VITE_API_URL`, the current source does not read that variable.
 
-### Start the resume and placement-practice service (optional)
+### 9.4 Start the resume and placement-practice service (optional)
 
 In a third terminal:
 
@@ -266,7 +292,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create `backend/ai-service/.env` with a Gemini key and, optionally, a model name (see [Environment Variables](#environment-variables)). Then start the service:
+Create `backend/ai-service/.env` with a Gemini key and, optionally, a model name (see [Environment Variables](#10-environment-variables)). Then start the service:
 
 ```bash
 uvicorn main:app --host 127.0.0.1 --port 8001 --reload
@@ -274,7 +300,7 @@ uvicorn main:app --host 127.0.0.1 --port 8001 --reload
 
 The backend defaults to this local URL for Python AI requests. The service defines `GET /health`, `POST /analyze`, and `POST /placement-practice/generate`.
 
-### Start the text-to-speech service (optional)
+### 9.5 Start the text-to-speech service (optional)
 
 Use the same Python environment in another terminal:
 
@@ -288,7 +314,7 @@ The TTS service reads its API key from the AI service environment configuration 
 
 > On Windows PowerShell, activate the virtual environment with `.venv\Scripts\Activate.ps1`. Use separate terminals for the concurrently running services.
 
-## Environment Variables
+## 10. Environment Variables
 
 The checked-in `.env.example` files contain placeholders only. Copy the appropriate example and replace placeholders locally. Never put real secrets in this README or commit them to source control.
 
@@ -339,7 +365,7 @@ GEMINI_TTS_API_KEY=<optional-separate-api-key>
 VITE_API_URL=http://localhost:5000/api
 ```
 
-## Usage
+## 11. How to Use the Application
 
 1. Start MongoDB, the Express backend, and the frontend as described above.
 2. Open the Vite URL and choose the desired role on the login screen.
@@ -352,7 +378,7 @@ VITE_API_URL=http://localhost:5000/api
 
 Do not use automatically seeded or demo accounts in production. Provision real accounts securely and change/remove development credentials before deployment.
 
-## API Reference
+## 12. API Documentation
 
 The Express API is mounted under `/api`. Protected routes require:
 
@@ -434,7 +460,7 @@ This protected endpoint returns `{ "success": true, "user": { ... } }`. The `use
 
 Request and response schemas are defined in [`backend/ai-service/schemas.py`](backend/ai-service/schemas.py) and the service modules. No OpenAPI URL is documented here because no runtime endpoint check was performed for this README.
 
-## Testing and Troubleshooting
+## 13. Testing and Troubleshooting
 
 ### Available checks
 
@@ -460,7 +486,7 @@ From `backend/ai-service/`, `test_gemini.py` is a live Gemini connectivity/model
 python test_gemini.py
 ```
 
-It requires valid Gemini configuration and may incur external API usage. It has not been executed in the supplied documentation.
+It requires valid Gemini configuration and may incur external API usage. It has not been executed as part of this documentation task.
 
 ### Common setup problems
 
@@ -474,7 +500,7 @@ It requires valid Gemini configuration and may incur external API usage. It has 
 | Camera or microphone is unavailable | Grant browser permissions and use a secure context; browsers generally allow localhost for local development. |
 | Port already in use | Stop the process using the selected port or configure a different backend port. Update corresponding frontend/service URLs where they are hard-coded. |
 
-## Deployment
+## 14. Deployment
 
 There are no checked-in deployment manifests, container definitions, CI deployment workflows, or provider-specific configuration files. Production deployment is therefore a manual setup rather than a preconfigured project workflow.
 
@@ -488,7 +514,7 @@ A production environment would need separately provisioned:
 
 Before deploying, make the frontend API URL configurable and update the TTS URL, which currently points to local development addresses. Also configure backend-to-AI service networking, file-upload persistence, secrets, and account seeding for the hosting environment. No specific provider or deployment command is claimed to be supported by this repository.
 
-## Security and Privacy
+## 15. Security Considerations
 
 - Do not commit `.env`, `.env.local`, API keys, database credentials, JWT signing secrets, or real user credentials.
 - Use the checked-in `.env.example` files as templates only; replace every placeholder locally.
@@ -499,15 +525,7 @@ Before deploying, make the frontend API URL configurable and update the TTS URL,
 - Review upload validation, storage permissions, data retention, and access controls before accepting untrusted production uploads.
 - The root ignore rules exclude environment files, dependencies, virtual environments, build output, and generated files. Review `git status` and staged changes before every publication.
 
-## Known Limitations
-
-- **Registration, password reset, and OAuth:** The `/register` route redirects to login. Google and Microsoft sign-in and password-reset flows are not configured.
-- **Contact forms:** The current handlers display local success state and clear form values; no backend contact-submission endpoint is wired from these handlers.
-- **AI availability:** Resume analysis has fallback behavior, but placement-practice generation requires a configured Gemini client in some failure cases. TTS requires a Gemini API key. Model/API availability has not been verified by this README update.
-- **Realtime messaging:** Socket.IO packages and a message model exist, but a complete user-facing messaging workflow is not established by the current application navigation.
-- **Frontend charting and Socket.IO client:** Dependencies are present; their use across the full interface has not been verified.
-
-## Roadmap
+## 16. Future Improvements
 
 These are proposals, not claims about existing functionality:
 
@@ -521,7 +539,7 @@ These are proposals, not claims about existing functionality:
 - Add user-facing realtime messaging if Socket.IO messaging is a product requirement.
 - Document API schemas and error responses comprehensively.
 
-## Contributing
+## 17. Contributing
 
 Contributions are welcome. Before opening a pull request:
 
@@ -532,18 +550,75 @@ Contributions are welcome. Before opening a pull request:
 5. Never include secrets, local databases, uploaded user data, or generated dependency/build folders.
 6. Describe the change, verification performed, and any configuration requirements in the pull request.
 
-## License
+## 18. License
 
 There is no root-level `LICENSE` file in the project. The backend package metadata names ISC, but that does not establish a clear license for the whole repository. The owner should choose and add an appropriate repository-level license before granting reuse permissions.
 
-## Publication Checklist
+## 19. Author
 
-Before publishing, verify the Git repository root and remote, inspect screenshots for private data, review ignored files and staged changes, and ensure no credentials or user uploads are included. Never force-push to resolve a rejected push.
+No author or maintainer identity is specified here because none is confirmed in the project documentation.
 
----
+## 20. GitHub Publication Checklist
 
-<div align="center">
+Run these commands from the SmartCampus directory only after reviewing the screenshots and confirming that all staged files are appropriate for public release. The project currently has no Git metadata of its own; do not use or publish from a parent/home-directory repository.
 
-**SmartCampus — Connecting education, technology, and career readiness.**
+### Check repository state
 
-</div>
+```bash
+cd /path/to/SmartCampus
+if [ ! -e .git ]; then git init; fi
+pwd
+git rev-parse --show-toplevel
+git status --short
+```
+
+The Git top-level path must be the SmartCampus directory. Initializing here creates a project-local repository if one is absent; it does not overwrite the parent repository. Stop if the reported top-level path is not SmartCampus.
+
+### Review and stage
+
+Before staging, inspect every screenshot, remove/redact personal or confidential data, and verify that no real secrets or private uploads are present. Then review ignored files and intended changes:
+
+```bash
+git status --short --ignored
+git diff --check
+git add -A -- .
+git status --short
+git diff --cached --check
+git diff --cached --stat
+git diff --cached
+```
+
+Review the staged paths and contents carefully. The ignore rules protect common local secrets and generated files, but they do not detect every sensitive item.
+
+### Commit
+
+After reviewing and approving the staged changes:
+
+```bash
+git commit -m "Prepare SmartCampus for GitHub publication"
+```
+
+### Connect and push
+
+Check whether a project remote already exists:
+
+```bash
+git remote -v
+```
+
+If there is no `origin`, add the URL of the intended GitHub repository. This command does not overwrite an existing remote:
+
+```bash
+git remote add origin https://github.com/<OWNER>/<REPOSITORY>.git
+```
+
+If an `origin` is already listed, verify it is the intended SmartCampus repository. Do not replace it or push to a non-empty remote without reviewing its history and getting approval.
+
+After confirming the intended remote is empty or has a compatible history:
+
+```bash
+git branch -M main
+git push -u origin main
+```
+
+Do not force-push to resolve a rejected push. Stop and reconcile repository history first.
